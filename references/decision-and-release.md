@@ -22,6 +22,7 @@ Two options are usually one option and its absence ("build X vs do nothing"). Al
 For every option, state:
 - **Pros and cons**
 - **Second-order effects:** Not only "what happens", but *"what happens because of what happens?"* (operational load, support tickets, downstream migrations, mobile parity, precedent set).
+- **For AI-powered features or products (2 extra checks):** (1) Are we building a thin wrapper around a model quirk, or using what models are genuinely native at? (2) What concrete, verifiable feedback loop proves the output is right?
 
 ### Gate 4: Base-Rate Confidence, Bias Check, and Pre-Mortem
 - **Name the bias (`default_risk`):** State which bias threatens this call most right now: `ego`, `emotion`, `social`, `inertia`, or `none`.

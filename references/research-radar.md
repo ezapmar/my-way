@@ -26,6 +26,14 @@ Stop and present **Criteria + 2-3 Options (including Option C)** when ANY of the
 
 ---
 
+## Verifiability Check: On the Rails vs Off the Rails
+
+Frontier models perform reliably when a machine can verify the answer, and fail silently when it cannot. Before looping autonomously, classify the work:
+- **On the rails (machine-verifiable):** Unit tests, type checks, schema constraints, deterministic queries. Lock the failing check first, then let the agent iterate until green.
+- **Off the rails (judgement or undocumented domain):** Visual taste, subjective UX, legacy behaviour with no tests, legal or compliance wording. Shorten the leash: pause early, check primary sources, and require human checkpoints before building.
+
+---
+
 ## Research Depth Ladder (Match Effort to Risk)
 
 | Level | When to Use | Action |

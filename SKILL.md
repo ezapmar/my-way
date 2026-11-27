@@ -98,7 +98,7 @@ For minor reversible implementation details with a clear spec, do not stall: rec
 Apply four filters:
 1. **Mirror, do not duplicate:** Reuse or mirror existing module Policies, Services, Resources, and constants instead of copying logic.
 2. **Simplify before abstracting:** No new base classes, factories, config layers, or toggles unless 2+ real call sites or an explicit release gate require them.
-3. **One change at a time:** Keep refactors separate from bug fixes.
+3. **Surgical diff and dead-code boundary:** Keep refactors separate from bug fixes. Match existing code style and never reformat untouched adjacent lines. Remove only orphans *your* edits created (unused imports or variables); if you spot pre-existing dead code nearby, note it under `Deliberately left` and do not delete it. Every changed line in `git diff` must trace directly to the pivot or a mapped Bowtie vein.
 4. **3-Strikes Architectural Gate:** If 2 fix attempts fail and you reach for fix #3, STOP immediately and re-examine the bowtie and architecture with the user.
 
 When the user asks for a "deeper" version (or on Mode C launches), run the 4-question **Deepening Check** in `references/social-science-inquiry.md` (increase depth, never scope).
@@ -151,6 +151,8 @@ Deliver this exact closing report (never substitute "all done"):
 - **Not verified:** [Local-only proof, missing staging/prod DB, or unrun checks]
 - **Calibration (Mode B & C only):** [Hypothesis vs observed deviation | Falsifiable post-release prediction, base-rate confidence %, review date, kill criterion]
 ```
+
+Never hand over a diff the human owner cannot audit quickly: if the change cannot be explained clearly in 3 lines inside the Delivery Report, simplify the pivot before shipping.
 
 On later code reviews: read completely, verify technically against the codebase (no performative praise), check YAGNI, and fix one item at a time with fresh tests.
 

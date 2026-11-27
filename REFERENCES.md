@@ -54,6 +54,10 @@ Three kinds of attribution, stating exactly what was taken from each source and 
 - **What was taken:** 3-stage progressive loading (`SKILL.md` concise, references loaded on demand), spec-first authoring (`spec.md`) for word ablation as models improve, deterministic Skill Workshop linting (numbered steps, single objective + verification, concrete Error Recovery table, no bundled `.mcp.json`), **Code Mode** deterministic scripts over verbose prompt loops, additive layered configuration (`overlays/`), the 5% / 80% / 15% trajectory eval mix with 70-90% calibration band and with/without ablation, and the `papercuts.md` self-reporting loop.
 - **Where:** `spec.md`, `papercuts.md`, `overlays/`, `evals/scenarios.md`, `scripts/lint-skill.py`, `scripts/bowtie-scan.sh`, `scripts/install.sh`.
 
+**Andrej Karpathy, "Sequoia Ascent 2026 summary" (30 April 2026) and community `karpathy-skills` coding guidelines.** [karpathy.bearblog.dev/sequoia-ascent-2026](https://karpathy.bearblog.dev/sequoia-ascent-2026/).
+- **What was taken:** Surgical diff hygiene (match existing style, never touch adjacent lines, clean up only orphans your own edits created, trace every changed line back to the task), the jagged-intelligence verifiability check (loop autonomously on machine-verifiable rails; tighten human checkpoints off the rails), the native-vs-wrapper and reward-loop checks for AI products, and the rule against outsourcing human understanding.
+- **Where:** `SKILL.md` (Steps 3 & 6), `references/research-radar.md`, `references/decision-and-release.md`.
+
 **Agent Skills Open Specification.** [agentskills.io](https://agentskills.io).
 - **What was taken:** Portable `SKILL.md` YAML frontmatter + directory packaging (`references/`, `scripts/`) across Claude Code, Codex, Cursor, OpenCode, and Gemini/Antigravity.
 - **Where:** Repository root layout, `SKILL.md`, `scripts/install.sh`.
