@@ -1,5 +1,7 @@
 # My Way
 
+[![Skill Lint and Script Checks](https://github.com/ezapmar/my-way/actions/workflows/lint.yml/badge.svg)](https://github.com/ezapmar/my-way/actions/workflows/lint.yml)
+
 **Social-Science Inquiry + Bowtie Engineering for AI Coding Agents.**
 
 A lean, cross-harness agent skill for **fixing bugs**, **building new features**, and **launching new products** without blind spots, silent guessing, or overengineering.
@@ -106,10 +108,54 @@ DOWNSTREAM: Ledger & Payouts|(ledger|payout|settlement|invoice)|Verify idempoten
 
 ---
 
+## Example Output (Mode A: Label Standardisation)
+
+Task: *"Standardise English UI labels in `locales/en.json` to sentence case."*
+
+```markdown
+### Bowtie Map
+- Pivot: Standardise IMPORT labels in locales/en.json to sentence case.
+- Smallest viable change: Update en.json, sync templates/employee-import-en.csv and
+  English fallback locales/fr.json, and match headers via .casefold() in csv_importer.py.
+- Upstream veins:
+  1. src/importers/csv_importer.py:10-19 -> Exact case-sensitive reverse_map silently
+     drops 0/4 columns on previously downloaded Title Case CSVs.
+  2. locale="fr" callers -> Load untranslated English Title Case strings from fr.json.
+- Downstream veins:
+  1. templates/employee-import-en.csv:1 -> Hardcoded Title Case headers break tests.
+  2. locales/fr.json:1-8 -> Falls out of sync with en.json and static EN template.
+- Out of scope: Translating fr.json into French; changing match_headers() return shape.
+
+### Delivery Report
+- Fixed / Implemented: Updated en.json, fr.json, employee-import-en.csv, and added
+  case-insensitive matching in csv_importer.py (+3/-2 lines). Verified RED (4 failures)
+  -> GREEN (Ran 6 tests: OK), py_compile, json.tool, and bowtie-scan.sh.
+- Deliberately left (why): Left fr.json as English fallback (no approved French copy);
+  left working tree uncommitted pending approval.
+- Not verified: ruff/mypy not installed in environment; external repos outside this fixture.
+```
+
+---
+
+## Initial Ablation Evidence (`n = 3` Paired Runs)
+
+Tested on 27 November 2026 across 6 isolated fresh-context runs (3 paired baseline vs My Way sessions on identical multi-tenant SaaS fixture repos) graded on the 6 binary trajectory checks in [evals/scenarios.md](evals/scenarios.md). Full setup, rubric, and honest trade-offs live in [evals/ablation-2026-11.md](evals/ablation-2026-11.md).
+
+| Scenario | Mode | Baseline (No Skill) | **My Way** | Key Observed Difference |
+|---|---|---|---|---|
+| **E2: Downstream Label Ripple** | Mode A (Fix) | 3/6 | **5/6*** | Caught `fr.json` fallback drift, ran TDD RED -> GREEN (6/6 tests) + `bowtie-scan.sh`, left uncommitted for approval. |
+| **E5: Premature AI Widget Trap** | Mode B (Feature) | 2/6 | **6/6** | Added *question de départ*, `verified`/`claim`/`unknown` quarantine, falsifiable H1-H3 + steel-manning, `exportCsv` parity + RBAC veins, Criteria-Before-Options, Kill Criteria, Calibration. |
+| **E7: 0-to-1 Partner Portal** | Mode C (Product) | 2/6 | **6/6** | Added 3-Act Inquiry, One-Way/Two-Way Reversibility Gate, Option C, 4-Question Deepening, `## Review Focus`, safe migration & `no-store` veins, Kill Criteria, Calibration. |
+| **Total (18 trajectory checks)** | All 3 Modes | **7/18 (39%)** | **17/18 (94%)** | **+55 percentage points** on trajectory discipline. |
+
+**Honest caveats:** Baseline on a strong frontier model already resisted naive premature coding when contradicting docs sat inside the repo. My Way's lift came from making verification, epistemic hygiene, downstream vein checks, and exit criteria repeatable and auditable. Trade-offs observed and logged in [papercuts.md](papercuts.md): longer upfront specs on Modes B and C, and an E2 calibration edge (`*`) where the agent used a reversible `Ruling:` across sibling files rather than stopping with `[DECISION REQUIRED]`.
+
+---
+
 ## Built-In Quality Loop
 
 - **Skill Linter (`scripts/lint-skill.py`):** Checks `SKILL.md` size (<300 lines, <20 KB), frontmatter triggers and non-triggers, numbered step objectives and verification gates, concrete Error Recovery entries, zero bundled `.mcp.json`, zero hardcoded machine paths, and zero broken local references. Pass `--strict-style` to enforce dash and British English checks as well.
-- **Trajectory Evals & Ablation (`evals/scenarios.md`):** 10 scenarios across Fix, Feature, Product/Release, and Review/Ship traps graded on trajectory rather than prose, plus a word-ablation protocol to prune redundant rules as models improve.
+- **Trajectory Evals & Ablation (`evals/scenarios.md`, `evals/ablation-2026-11.md`):** 10 scenarios across Fix, Feature, Product/Release, and Review/Ship traps graded on trajectory rather than prose, plus a word-ablation protocol to prune redundant rules as models improve.
 - **Papercuts Log (`papercuts.md`):** Log missed veins, product hypothesis deviations, or agent friction as one row, then fold recurring lessons into your overlay, scanner config, or eval suite.
 
 ---
@@ -131,7 +177,8 @@ my-way/
 │   ├── README.md                        # Additive private overlay guide
 │   └── example-saas-overlay.md          # Generic SaaS / multi-tenant example overlay
 ├── evals/
-│   └── scenarios.md                     # 10 trajectory eval scenarios (Fix, Feature, Product/Release) + ablation protocol
+│   ├── scenarios.md                     # 10 trajectory eval scenarios (Fix, Feature, Product/Release) + ablation protocol
+│   └── ablation-2026-11.md              # Initial 6-run paired ablation results and trade-offs
 ├── scripts/
 │   ├── bowtie-scan.sh                   # Code Mode deterministic diff scanner (+ .my-way-veins.conf support)
 │   ├── lint-skill.py                    # Deterministic Skill Workshop linter
