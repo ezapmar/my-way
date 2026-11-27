@@ -27,7 +27,7 @@ Every piece of work combines two engines:
 
 **Objective:** Inspect existing code, tests, docs, and repo overlays before asking questions, then choose the lightest mode and track that fit.
 
-1. Read relevant module code, tests, docs, and any local repo overlay (`overlays/README.md`).
+1. Read relevant module code, tests, docs, and any local repo overlay (check `.claude/skills/my-way-overlay.md`, `.my-way-overlay.md`, or `CLAUDE.md` / `AGENTS.md` in the repo root or parent workspace; see `overlays/README.md`).
 2. Select the **Work Mode**:
    - **Mode A (Fix / Change):** Bug fix, refactor, or targeted edit on an existing system.
    - **Mode B (New Feature):** New capability inside an existing product. Load `references/social-science-inquiry.md` and `references/decision-and-release.md`.

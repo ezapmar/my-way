@@ -10,7 +10,7 @@ This follows Uber Engineering's layered configuration idea: **global `my-way` de
 
 1. Copy `overlays/example-saas-overlay.md` into your work repository (for example `.claude/skills/my-way-overlay.md` or a section in your repo's `CLAUDE.md` / `AGENTS.md`).
 2. Replace the example bullets with your team's actual architecture invariants, test runner quirks, compliance gates, and recurring PR/QA findings.
-3. *(Optional)* Add a `.my-way-veins.conf` file at your repo root so `scripts/bowtie-scan.sh` automatically flags your domain's high-risk paths during Step 5:
+3. *(Optional)* Add a `.my-way-veins.conf` file at your repo root (or parent multi-repo workspace folder) so `scripts/bowtie-scan.sh` automatically flags your domain's high-risk paths during Step 5:
 
 ```text
 # Format: LABEL|EXTENDED_REGEX|CHECK_GUIDANCE

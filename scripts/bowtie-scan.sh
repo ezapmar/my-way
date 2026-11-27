@@ -98,18 +98,20 @@ check_pattern "$CODE_FILES" "DOWNSTREAM: Frontend / UI / Mobile" \
   "(\.component\.|\.store\.|\.html$|\.scss$|\.css$|\.tsx?$|\.jsx?$|mobile/)" \
   "Run static type checker (e.g. tsc --noEmit), verify loading/empty/error/filled states, design tokens, and mobile parity."
 
-# Load optional per-repo custom veins from .my-way-veins.conf
-CUSTOM_CONF="$REPO_ROOT/.my-way-veins.conf"
-if [ -f "$CUSTOM_CONF" ]; then
-  while IFS='|' read -r c_label c_pattern c_guidance; do
-    case "$c_label" in
-      ""|\#*) continue ;;
-    esac
-    if [ -n "$c_pattern" ] && [ -n "$c_guidance" ]; then
-      check_pattern "$CODE_FILES" "CUSTOM: $c_label" "$c_pattern" "$c_guidance"
-    fi
-  done < "$CUSTOM_CONF"
-fi
+# Load optional per-repo or parent-workspace custom veins from .my-way-veins.conf
+PARENT_ROOT="$(dirname "$REPO_ROOT")"
+for CUSTOM_CONF in "$REPO_ROOT/.my-way-veins.conf" "$PARENT_ROOT/.my-way-veins.conf"; do
+  if [ -f "$CUSTOM_CONF" ]; then
+    while IFS='|' read -r c_label c_pattern c_guidance; do
+      case "$c_label" in
+        ""|\#*) continue ;;
+      esac
+      if [ -n "$c_pattern" ] && [ -n "$c_guidance" ]; then
+        check_pattern "$CODE_FILES" "CUSTOM: $c_label" "$c_pattern" "$c_guidance"
+      fi
+    done < "$CUSTOM_CONF"
+  fi
+done
 
 if [ "$FLAGGED" -eq 0 ]; then
   echo "No high-risk vein patterns matched by filename. Still verify direct callers and tests."
